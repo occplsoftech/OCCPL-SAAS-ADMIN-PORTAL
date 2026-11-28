@@ -161,6 +161,13 @@ courier containers and talks to the same backend; repository `occplsoftech/e-com
    `VPS_KNOWN_HOSTS`). Rollback: run that workflow by hand with an earlier full commit SHA.
 5. **Customer accounts:** a company administrator grants portal access to a business customer in the courier app
    (`POST /api/v1/customers/{id}/portal-access`); the customer activates it from the emailed link.
+6. **Company website tracking:** a company's own website (e.g. `websites/amazinglpl`, its `track.html`) calls the
+   public `GET /api/v1/track/{number}` and `POST /api/v1/track/{number}/verify` from the visitor's browser, so its
+   address must be in the backend's CORS list. `WEBSITE_ORIGINS` in `.env` (comma-separated, with `https://`) sets it;
+   unset, it is `https://amazinglpl.com,https://www.amazinglpl.com`. After changing it:
+   `docker compose --profile courier up -d courier-backend`. Check:
+   `curl -s -o /dev/null -w '%{http_code}\n' -H 'Origin: https://amazinglpl.com' https://$COURIER_HOST/api/v1/track/TEST`
+   prints `404` (allowed; no such shipment), not `403`.
 
 
 ## 7b. Courier e-mail (SMTP) and KYC codes

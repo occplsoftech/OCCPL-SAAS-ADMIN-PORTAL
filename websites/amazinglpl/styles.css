@@ -346,3 +346,69 @@ a.card p { flex: 1; }
 .footer { background: #15162e; }
 .to-top { background: var(--gradient-button); }
 :focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
+/* ===== Logo (OCCPL web-app mark) ===== */
+.brand img { border-radius: 10px; object-fit: contain; }
+.brand-light img { background: #fff; padding: 2px; }
+
+/* ===== Quick track (home hero) ===== */
+.quick-track { margin: 0 0 24px; max-width: 520px; }
+.quick-track label { display: block; font-weight: 700; color: var(--navy); font-size: .92rem; margin-bottom: 8px; }
+.quick-track div { display: flex; gap: 8px; padding: 6px; background: rgb(255 255 255 / 85%); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+.quick-track input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; padding: 8px 14px; color: var(--ink); }
+.quick-track input:focus { outline: none; }
+.quick-track div:focus-within { outline: 2px solid var(--indigo); outline-offset: 2px; }
+.quick-track .btn { padding: 10px 22px; box-shadow: none; }
+
+/* ===== Track Shipment page (mirrors the courier web app's public tracking page) ===== */
+.track-card { max-width: 680px; margin: 0 auto; background: rgb(255 255 255 / 88%); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 40px 44px 48px; }
+.track-card h2 { margin-bottom: .2em; }
+.track-intro { margin: 0 0 24px; }
+.track-row { display: flex; gap: 12px; align-items: flex-end; }
+.track-field { flex: 1; display: grid; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--navy); }
+.track-field input { font: inherit; font-weight: 500; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-alt); color: var(--ink); }
+.track-field input:focus { outline: 2px solid var(--indigo); outline-offset: 1px; background: #fff; }
+.track-row .btn { padding: 13px 24px; }
+.track-row .btn .ico { width: 18px; height: 18px; }
+.btn.is-loading { opacity: .7; pointer-events: none; }
+.btn.is-loading::after { content: ""; width: 14px; height: 14px; border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.track-empty { text-align: center; padding: 16px 0 0; margin: 0; font-size: 1.05rem; }
+.track-result { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.cap { margin: 0; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.track-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.track-number { margin: 2px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--navy); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+.badge { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; font-weight: 700; font-size: .9rem; text-transform: capitalize; }
+.badge[data-tone=success] { background: #e3f5ee; color: #0b7a55; }
+.badge[data-tone=warning] { background: #fff3dc; color: #a35f00; }
+.badge[data-tone=danger] { background: #fde7ec; color: #b42318; }
+.badge[data-tone=info] { background: #ecebfb; color: #4338ca; }
+.badge[data-tone=neutral] { background: #eef0f5; color: #5d6285; }
+.track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.track-grid p:last-child { margin: 2px 0 0; font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+.track-latest { margin: 18px 0 0; font-weight: 600; font-size: 1.05rem; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
+.track-timeline { margin-top: 24px; }
+.track-timeline ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.track-timeline li { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--bg-alt); border-radius: 12px; }
+.track-timeline .dot { width: 12px; height: 12px; border-radius: 50%; background: #c9cbe6; flex: none; }
+.track-timeline li.latest .dot { background: var(--orange); box-shadow: 0 0 0 4px #fde7ec; }
+.track-timeline li.latest .tl-status { color: var(--orange-strong, #b3123a); }
+.tl-status { font-weight: 700; color: var(--ink); text-transform: capitalize; flex: 1; }
+.tl-date { font-weight: 500; font-size: .92rem; color: var(--muted); text-align: right; }
+.pod { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.pod #pod-body { display: flex; flex-direction: column; gap: 12px; }
+.pod-note { margin: 0; }
+.pod-error { margin: 0; color: #b42318; font-weight: 600; }
+.pod-facts { display: flex; flex-direction: column; gap: 8px; }
+.pod-facts p { margin: 0; display: flex; flex-direction: column; font-weight: 600; color: var(--ink); }
+.pod-img { max-width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+.pod-sig { max-height: 160px; object-fit: contain; background: #fff; }
+.track-help { text-align: center; margin: 24px 0 0; }
+.track-help a { color: var(--orange); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) {
+  .track-card { padding: 28px 20px 36px; }
+  .track-row { flex-direction: column; align-items: stretch; }
+  .track-grid { grid-template-columns: 1fr; }
+  .track-timeline li { flex-wrap: wrap; }
+  .tl-date { width: 100%; text-align: left; padding-left: 24px; }
+}

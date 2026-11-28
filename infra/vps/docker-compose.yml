@@ -206,7 +206,9 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: dev
       # The browser sends this origin with the sign-in request; the courier answers "Invalid CORS request" for any other.
-      APP_CORS_ALLOWEDORIGINS: https://${COURIER_HOST:-courier.localhost},https://${PORTAL_HOST:-portal.localhost}
+      # WEBSITE_ORIGINS: company marketing sites whose "Track shipment" page calls the public GET /api/v1/track/{number}
+      # (comma-separated, scheme included). Default: the Amazing Logistics site (websites/amazinglpl).
+      APP_CORS_ALLOWEDORIGINS: https://${COURIER_HOST:-courier.localhost},https://${PORTAL_HOST:-portal.localhost},${WEBSITE_ORIGINS:-https://amazinglpl.com,https://www.amazinglpl.com}
       # The courier app's public address: staff activation / password-reset links, and the webhook address couriers
       # (Delhivery, Shiprocket) push shipment status updates to (shown in Courier Integrations).
       APP_BASE_URL: https://${COURIER_HOST:-courier.localhost}

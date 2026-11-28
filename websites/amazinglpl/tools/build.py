@@ -77,6 +77,8 @@ ICONS = {
     "swap": '<path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/>',
     "phone": '<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/>',
     "mail": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+    "search": '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.8-1"/>',
     "pin": '<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>',
 }
 
@@ -103,7 +105,7 @@ def header(active):
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="{COMPANY} home">
-        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <img src="assets/logo.png" alt="" width="40" height="40">
         <span>Amazing<b>Logistics</b></span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
@@ -117,6 +119,7 @@ def header(active):
           <button class="dd-toggle" aria-expanded="false" aria-label="Show services">▾</button>
           <div class="dd-menu">{sub}</div>
         </div>
+        {link("track.html", "Track Shipment", "track")}
         {link("gallery.html", "Gallery", "gallery")}
         {link("contact.html", "Contact", "contact")}
         <a href="contact.html#enquiry" class="btn btn-sm">Get a Quote</a>
@@ -131,7 +134,7 @@ def footer():
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a class="brand brand-light" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Amazing<b>Logistics</b></span></a>
+        <a class="brand brand-light" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36"><span>Amazing<b>Logistics</b></span></a>
         <p>Headquartered in Pune, Maharashtra, with a 20-year legacy in IT asset logistics: transportation, warehousing, distribution and supply chain optimization.</p>
         <div class="social">
           <a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
@@ -140,7 +143,7 @@ def footer():
       </div>
       <div>
         <h4>Quick Links</h4>
-        <a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+        <a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="track.html">Track Shipment</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
       </div>
       <div>
         <h4>Services</h4>{svc}
@@ -156,7 +159,7 @@ def footer():
   <a href="#top" class="to-top" aria-label="Back to top">↑</a>"""
 
 
-def page(filename, title, description, active, main):
+def page(filename, title, description, active, main, scripts=""):
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -164,8 +167,11 @@ def page(filename, title, description, active, main):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" content="#1e2140">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#d61f45">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -175,7 +181,7 @@ def page(filename, title, description, active, main):
   <main id="main">
 {main}
   </main>{footer()}
-  <script src="script.js"></script>
+  <script src="script.js"></script>{scripts}
 </body>
 </html>
 """
@@ -243,6 +249,10 @@ page("index.html",
             <a href="contact.html#enquiry" class="btn">Get a Quote</a>
             <a href="services.html" class="btn btn-ghost">Our Services</a>
           </div>
+          <form class="quick-track" action="track.html" method="get" role="search">
+            <label for="qt">Track your shipment</label>
+            <div><input id="qt" name="q" required placeholder="AWB… / SHP-…" autocomplete="off"><button class="btn" type="submit">Track</button></div>
+          </form>
           <ul class="trust">
             <li>{icon("shield")}Secure &amp; reliable</li>
             <li>{icon("clock")}On-time delivery</li>
@@ -522,5 +532,32 @@ page("contact.html",
         </form>
       </div>
     </section>""")
+
+# ---------------------------------------------------------------- Track shipment
+# Same page as the courier web app's public "Track Shipment" (features/public/track-shipment.ts):
+# GET {API}/track/{number}, and for delivered shipments POST {API}/track/{number}/verify {phoneLast4}.
+TRACK_API = "https://courier.dev.occplsoftech.com/api/v1"
+page("track.html",
+     "Track Shipment | Amazing Logistics",
+     "Track your Amazing Logistics shipment with its AWB (tracking number) or shipment number.",
+     "track", f"""{page_hero("Track Shipment", "Track Shipment", "Real-time status of your consignment")}
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="track-card" id="track-app" data-api="{TRACK_API}">
+          <h2>Track Shipment</h2>
+          <p class="track-intro">Enter your AWB (Tracking No.) or Shipment No. to see its current status.</p>
+          <form class="track-row" id="track-form" novalidate>
+            <label class="track-field">AWB / Shipment No.
+              <input name="q" id="track-q" required placeholder="AWB… / SHP-…" autocomplete="off" spellcheck="false">
+            </label>
+            <button class="btn" type="submit" id="track-btn">{icon("search")}<span>Track</span></button>
+          </form>
+          <p class="track-empty" id="track-empty" hidden></p>
+          <section class="track-result" id="track-result" hidden aria-live="polite"></section>
+        </div>
+        <p class="track-help">Can't find your shipment? Call <a href="tel:{PHONE_TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+      </div>
+    </section>""", scripts='\n  <script src="track.js"></script>')
 
 print("Built:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
